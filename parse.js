@@ -261,11 +261,16 @@
     s.uniqueSearches = new Set(searches).size;
     s.topSearches = top(searches, 5);
 
-    const tags = [];
+    const tags = [], tagMonths = {};
     for (const x of w) if (x.text) for (const t of new Set(x.text.toLowerCase().match(/#[\p{L}\p{N}_]+/gu) || [])) {
-      if (!/^#(fyp.*|foryou.*|viral.*|xyzbca|tiktok|trending|parati|pourtoi|capcut|fy|fypシ.*)$/u.test(t)) tags.push(t);
+      if (!/^#(fyp.*|foryou.*|viral.*|xyzbca|tiktok|trending|parati|pourtoi|capcut|fy|fypシ.*)$/u.test(t)) {
+        tags.push(t);
+        (tagMonths[t] || (tagMonths[t] = Array(12).fill(0)))[new Date(x.t).getMonth()]++;
+      }
     }
     s.topTags = top(tags, 5);
+    // Running totals by month, for the hashtag race
+    s.tagRace = s.topTags.map(([t]) => { let sum = 0; return tagMonths[t].map(n => (sum += n)); });
 
     const again = top(w.map(x => x.link), 1)[0];
     s.rewatch = again && again[1] >= 3 ? { link: again[0], count: again[1] } : null;

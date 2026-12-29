@@ -38,6 +38,7 @@ const json = o => new File([JSON.stringify(o)], 'user_data_tiktok.json');
   assert.strictEqual(s.hours.reduce((a, b) => a + b), s.videos);
   assert.strictEqual(s.days.reduce((a, b) => a + b), s.videos);
   assert.ok(!s.topTags.some(t => t[0] === '#fyp'));
+  s.topTags.forEach(([, n], i) => assert.strictEqual(s.tagRace[i][11], n));
   console.log({ videos: s.videos, hours: +s.watchHours.toFixed(1), topDay: s.topDay, streak: s.streak, longest: s.longest.count, type: s.type, friend: s.topFriend });
 
   // Older layout, hand-checked numbers: gaps 20s, 40s, then a break. Typical = 40s, so 20+40+40+40 = 140s.
