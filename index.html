@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Scrollback</title>
-<meta name="claude:search" content="A year in review for TikTok, like Spotify Wrapped. Drop in your TikTok data export and swipe through full-screen slides about videos watched, estimated hours, busiest day, longest session, searches and scroller type, then save a share card. Bright flat pink, aqua and yellow with very wide lettering. The file is read in the browser.">
+<meta name="claude:search" content="A year in review for TikTok, like Spotify Wrapped. Drop in your TikTok data export and swipe through full-screen slides about videos watched, estimated hours, busiest day, longest session, searches and scroller type, then save a share card. Heat-map colours in lilac, coral, lime and ice flow over black behind wide lettering. The file is read in the browser.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" id="theme" content="#ff6b98">
+<meta name="theme-color" id="theme" content="#141414">
 <meta name="description" content="Drop in your TikTok data file and swipe through your year. Nothing is uploaded.">
 <meta property="og:title" content="Your TikTok year, wrapped">
 <meta property="og:description" content="Drop in your TikTok data file and swipe through your year. Nothing is uploaded.">
@@ -15,9 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
+<div id="flowback" aria-hidden="true"></div>
+<canvas id="flow" aria-hidden="true"></canvas>
 
 <div id="home">
   <header>
@@ -72,9 +74,10 @@
   </div>
 </div>
 
-<script src="parse.js?v=2"></script>
-<script src="sample.js?v=2"></script>
-<script src="motion.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="parse.js?v=3"></script>
+<script src="sample.js?v=3"></script>
+<script src="flow.js?v=3"></script>
+<script src="motion.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

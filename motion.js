@@ -9,7 +9,6 @@
   const OUT = 'cubic-bezier(.16,1,.3,1)';    // fast, then settles
   const POP = 'cubic-bezier(.34,1.56,.64,1)'; // overshoots a little
   const IN_OUT = 'cubic-bezier(.76,0,.24,1)';
-  const COLOURS = { pink: '#ff6b98', aqua: '#74e4df', lemon: '#ffe45c', white: '#ffffff' };
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const TYPES = ['the night shift', 'the early scroller', 'the weekend binger', 'the heart giver', 'the investigator', 'the comment section', 'the fast thumb', 'the daily regular', 'the silent watcher', 'the steady scroller'];
 
@@ -81,24 +80,13 @@
 
   // ---------- shared beats ----------
 
-  // Rings of colour drain into a corner and uncover the slide
-  function rings(s, slide) {
-    const others = Object.keys(COLOURS).filter(c => c !== slide.dataset.colour);
-    const n = [...slide.parentNode.children].indexOf(slide);
-    const at = ['100% 100%', '0% 100%', '50% 50%', '100% 0%', '0% 0%'][n % 5];
-    s.all('.rings i').forEach((el, i) => {
-      el.style.background = COLOURS[others[(i + n) % 3]];
-      s.move(el, [{ clipPath: `circle(150% at ${at})` }, { clipPath: `circle(0% at ${at})` }], 240 - i * 120, 900, IN_OUT);
-    });
-  }
-
   // Words rise in turn; the big value stretches from narrow to wide while it counts
   function words(s, start, hold = 0) {
     let t = start;
     for (const el of s.all('h2 .w > span, h2 .big, h2 .word')) {
       if (el.classList.contains('big')) {
         t += 80;
-        s.move(el, [{ fontStretch: '50%', opacity: 0, transform: 'translateY(35%)' }, { opacity: 1, transform: 'none', offset: .25 }, { fontStretch: '150%' }], t, 1500);
+        s.move(el, [{ fontStretch: '50%', opacity: 0, transform: 'translateY(35%)' }, { opacity: 1, transform: 'none', offset: .25 }, { fontStretch: '100%' }], t, 1500);
         const f = COUNT[el.dataset.kind], v = +el.dataset.v, final = el.dataset.t;
         if (f) s.tween(t, 1500, p => { el.textContent = p === 1 ? final : f(v, slow(p)); });
         t += 260;
@@ -179,7 +167,7 @@
     },
     // The sitting plays back line by line
     barcode(s, t) {
-      s.all('.cover').forEach((c, i) => s.move(c, [{ transform: 'none' }, { transform: 'scaleX(0)' }], t + i * 330, 380, 'linear'));
+      s.all('.line').forEach((c, i) => s.move(c, [{ transform: 'scaleX(0)' }, { transform: 'none' }], t + i * 300, 520));
     },
     // Hashtags overtake each other through the year. The title waits for the winner.
     race(s, t) {
@@ -240,7 +228,7 @@
       s.loop(img, [{ transform: 'none' }, { transform: 'translateY(-7px) rotate(1.2deg)' }, { transform: 'none' }], t + 1500, 3600);
       s.all('.bits i').forEach((b, i) => {
         const x = (i * 37) % 100, turn = (i % 2 ? 1 : -1) * (300 + i * 23 % 400);
-        b.style.left = x + '%'; b.style.background = ['#2b0b3f', COLOURS.pink, COLOURS.lemon, COLOURS.white][i % 4];
+        b.style.left = x + '%'; b.style.background = ['#8f8bf7', '#f27c62', '#d9f07f', '#a8d4fc'][i % 4];
         s.move(b, [{ transform: 'translateY(-8vh)', opacity: 1 }, { transform: `translate(${(i * 53) % 90 - 45}px, 108vh) rotate(${turn}deg)`, opacity: 1 }], t + 500 + (i * 71) % 900, 1900 + (i * 97) % 1300, 'cubic-bezier(.3,.2,.7,1)');
       });
     }
@@ -258,7 +246,8 @@
     if (!usable()) return;
     const s = scene(slide), kind = slide.dataset.kind, quick = opts.quick;
     scenes.set(slide, s);
-    if (!quick) rings(s, slide);
+    // The background floods with colour as you swipe (flow.js); the slide appears as it drains
+    if (!quick) for (const e of s.all('.art')) s.move(e, [{ opacity: 0 }, { opacity: 1 }], 380, 250, 'linear');
     const start = quick ? 0 : 480;
     if (kind === 'type') {
       s.all('h2 .w > span').forEach((e, i) => s.move(e, [{ transform: 'translateY(115%)' }, { transform: 'none' }], 300 + i * 65, 600));
