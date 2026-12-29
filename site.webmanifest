@@ -1,0 +1,18 @@
+{
+  "name": "Scrollback",
+  "short_name": "Scrollback",
+  "description": "Your TikTok year, wrapped",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff6b98",
+  "theme_color": "#ff6b98",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
